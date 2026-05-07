@@ -6,8 +6,8 @@ pub struct Vertex {
 }
 
 pub struct SerialMesh3d {
-    vertices: Vec<Vertex>,
-    indices: Vec<u32>
+    pub vertices: Vec<Vertex>,
+    pub indices: Vec<u32>
 }
 
 

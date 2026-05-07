@@ -97,17 +97,21 @@ pub mod render {
     }
 
     pub mod mesh_3d {
-        pub use meshutils;
+        pub use meshutils::*;
 
-        impl Vertex {
-            pub fn buffer_layout() -> wgpu::VertexBufferLayout<'static> {
+        pub trait VertexFns {
+            fn buffer_layout() -> wgpu::VertexBufferLayout<'static>;
+            const ATTRIBS: [wgpu::VertexAttribute; 2];
+        }
+        impl VertexFns for Vertex {
+            fn buffer_layout() -> wgpu::VertexBufferLayout<'static> {
                 wgpu::VertexBufferLayout {
                     array_stride: std::mem::size_of::<Vertex>() as wgpu::BufferAddress,
                     step_mode: wgpu::VertexStepMode::Vertex,
                     attributes: &Self::ATTRIBS
                 }
             }
-            pub const ATTRIBS: [wgpu::VertexAttribute; 2] = wgpu::vertex_attr_array![0 => Float32x3, 1 => Float32x3];
+            const ATTRIBS: [wgpu::VertexAttribute; 2] = wgpu::vertex_attr_array![0 => Float32x3, 1 => Float32x3];
         }
 
 
@@ -282,7 +286,7 @@ pub mod render {
         const SHADOW_TEX_DIM: u32 = 1024;
 
         pub fn new(device: wgpu::Device, queue: wgpu::Queue, window_surface: wgpu::Surface<'a>, window_surface_config: wgpu::SurfaceConfiguration, window_size: winit::dpi::PhysicalSize<u32>) -> Self {
-
+            use mesh_3d::VertexFns;
             let camera_uniform = CameraUniform { viewproj_mtx: [[0.0; 4]; 4] };
             let shadow_uniform = camera_uniform.clone();
 
