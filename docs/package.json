@@ -1,0 +1,15 @@
+{
+  "name": "portals",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "portals_bg.wasm",
+    "portals.js",
+    "portals.d.ts"
+  ],
+  "main": "portals.js",
+  "types": "portals.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}
